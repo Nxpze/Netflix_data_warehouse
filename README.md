@@ -15,4 +15,10 @@
 ### Schema Raw
 | ตาราง | คอลัมน์ | จำนวนคอลัมน์ | จำนวน Record |
 |---|---|---|---|
-| movie | movie_id <br> title content_type <br> genre_primary <br> genre_secondary <br> release_year <br> duration_minutes <br> rating <br> language <br> country_of_origin <br> imdb_rating <br> production_budget <br> box_office_revenue <br> number_of_seasons <br> number_of_episodes <br> is_netflix_original <br> added_to_platform <br> content_warning | `18` | `1040` |
+| movie | -`movie_id` <br> -`title content_type` <br> -`genre_primary` <br> -`genre_secondary` <br> -`release_year` <br> -`duration_minutes` <br> -`rating` <br> -`language` <br> -`country_of_origin` <br> -`imdb_rating` <br> -`production_budget` <br> -`box_office_revenue` <br> -`number_of_seasons` <br> -`number_of_episodes` <br> -`is_netflix_original` <br> -`added_to_platform` <br> -`content_warning` | `18` | `1040` |
+|recommendation_log| -`recommendation_id` <br> -`user_id` <br> -`movie_id` <br> -`recommendation_date` <br> -`recommendation_type` <br> -`recommendation_score`<br> -`was_clicked` <br> -`position_in_list` <br> -`device_type` <br> -`time_of_day` <br> -`algorithm_version`|`11`|`52,000`|
+|review|-`review_id`<br> -`user_id`<br> -`movie_id`<br> -`rating`<br> -`review_date`<br> -`device_type`<br> -`is_verified_watch`<br> -`helpful_votes`<br> -`total_votes`<br> -`review_text`<br> -`sentiment`<br> -`sentiment_score`|`12`|`15,450`|
+|search_log|-`search_id`<br> -`user_id`<br> -`search_query`<br> -`search_date`<br> -`results_returned`<br> -`clicked_result_position`<br> -`device_type`<br> -`search_duration_seconds`<br> -`had_typo`<br> -`used_filters`<br> -`location_country`|`11`|`26,500`|
+|user|-`user_id`<br> -`email`<br> -`first_name`<br> -`last_name`<br> -`age`<br> -`gender`<br> -`country`<br> -`state_province`<br> -`city`<br> -`subscription_plan`<br> -`subscription_start_date`<br> -`is_active`<br> -`monthly_spend`<br> -`primary_device`<br> -`household_size`<br> -`created_at`|`16`|`10,300`|
+|watch_history|-`session_id`<br> -`user_id`<br> -`movie_id`<br> -`watch_date`<br> -`device_type`<br> -`watch_duration_minutes`<br> -`progress_percentage`<br> -`action`<br> -`quality`<br> -`location_country`<br> -`is_download`<br> -`user_rating`|`12`|`105,000`|
+|Total|`-`|`80`|`210,290`|
