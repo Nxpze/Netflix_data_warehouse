@@ -1,5 +1,6 @@
 # Netflix_data_warehouse By ขอเสียงมิดๆได้บ่
 ## Member
+```
 1. นายนพรัตน์ ศรีวงษา          ID: 683020249-4
 2. นายสิทธินนท์ เชื้อกุณะ         ID: 683020261-4
 3. นางสาวรันตาวดี ศรีตะกร      ID: 683020259-1
@@ -9,6 +10,13 @@
 7. นางสาวปฐมพร จันทะมุด       ID: 683020581-6
 8. นายณัฐภัทร ฤาคำหาร         ID: 683020244-4
 9. นายนันธ​วัฒน์​ ฉายา​วรรณ       ID: 683020578-5​
+```
+
+## Dash Board ติดตามความคืบหน้าของงาน
+
+- [Google Sheet](https://docs.google.com/spreadsheets/d/1An0T3LyeimuiuI1IfcDRnaYA-HMsiTth/edit?usp=sharing&ouid=101758109229435790157&rtpof=true&sd=true)
+
+- [Dashboard]()
 
 ## Data structure
 โครงสร้างข้อมูลทั้งหมดในโปรเจคครั้งนี้ แบ่งเป็น 3 Schema ดังนี้
