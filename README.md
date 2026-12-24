@@ -14,9 +14,9 @@
 
 ## Dash Board ติดตามความคืบหน้าของงาน
 
-- [Google Sheet](https://docs.google.com/spreadsheets/d/1An0T3LyeimuiuI1IfcDRnaYA-HMsiTth/edit?usp=sharing&ouid=101758109229435790157&rtpof=true&sd=true)
+- [Google Sheet](https://docs.google.com/spreadsheets/d/1a7L-zcYucsfr7P-qljb1lOwSIpPEZo7Ymvm2qCR16Us/edit?usp=sharing)
 
-- [Dashboard]()
+- [Dashboard](https://script.google.com/a/macros/kkumail.com/s/AKfycbwUj7DCWsIzvWb3PLCiYfB1noQwfsdbt7adzmKIppWmpy6GsLbdzN1a7HwIMRFA2mvd/exec)
 
 ## Data structure
 โครงสร้างข้อมูลทั้งหมดในโปรเจคครั้งนี้ แบ่งเป็น 3 Schema ดังนี้
