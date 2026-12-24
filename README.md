@@ -35,3 +35,70 @@
 |Total|`-`|`80`|`210,290`|
 
 </details>
+
+```mermaid
+flowchart LR
+    %% Styles
+    style A fill:#2587D8,color:white,stroke:#2587D8,stroke-width:2px
+    style B fill:#2587D8,color:white,stroke:#2587D8,stroke-width:2px
+    style C fill:#2587D8,color:white,stroke:#2587D8,stroke-width:2px
+    style S fill:#2587D8,color:white,stroke:#2587D8,stroke-width:2px
+    style MKT fill:#2587D8,color:white,stroke:#2587D8,stroke-width:2px
+    style AU fill:#2587D8,color:white,stroke:#2587D8,stroke-width:2px
+    style P fill:#2587D8,color:white,stroke:#2587D8,stroke-width:2px
+
+    style P1 fill:#7020A0,color:white,stroke:#7020A0,stroke-width:2px
+    style P2 fill:#7020A0,color:white,stroke:#7020A0,stroke-width:2px
+    style P3 fill:#7020A0,color:white,stroke:#7020A0,stroke-width:2px
+    style P4 fill:#7020A0,color:white,stroke:#7020A0,stroke-width:2px
+    style P5 fill:#7020A0,color:white,stroke:#7020A0,stroke-width:2px
+    style P6 fill:#7020A0,color:white,stroke:#7020A0,stroke-width:2px
+
+    style D1 fill:#267238,color:white,stroke:#267238,stroke-width:2px
+    style D2 fill:#267238,color:white,stroke:#267238,stroke-width:2px
+    style D3 fill:#267238,color:white,stroke:#267238,stroke-width:2px
+
+    %% External Entities
+    S["ระบบสตรีมมิ่ง"]
+    A["ฝ่ายบริหาร"]
+    B["ฝ่ายกลยุทธ์ธุรกิจ"]
+    MKT["ฝ่ายการตลาด"]
+    C["ฝ่ายคอนเทนต์ "]
+    AU["ฝ่ายวิเคราะห์ผู้ชม "]
+    P["ทีมผลิตภัณฑ์"]
+    
+    subgraph Scope ["ขอบเขตระบบ / ขอบเขตการทำงาน"]
+    %% นำโหนด Process หรือ Data Store ที่อยู่ในระบบมาใส่ตรงนี้
+    P1["1.0 นำเข้าข้อมูล"]
+    P2["2.0 ทำความสะอาดข้อมูล"]
+    P3["3.0 จัดเก็บเข้าคลัง"]
+    P4["4.0 แปลงเป็น Star Schema"]
+    P5["5.0 สร้างรายงานสรุป "]
+    P6["6.0 แสดงแดชบอร์ด"]
+    D1[("D1 ข้อมูลดิบ")]
+    D2[("D2 คลังข้อมูลการรับชม")]
+    D3[("D3 Star Schema การรับชม")]
+    end
+    
+    %% Data Flows
+    S -->|"ข้อมูลการใช้งานผู้ชม"|P1
+    P1 -->|"โหลดข้อมูลดิบ"|D1
+    D1 -->|"ข้อมูลดิบ"|P2
+    P2 -->|"แจ้งเตือนคุณภาพข้อมูล"|AU
+    P2 -->|"ข้อมูลสะอาด"|P3
+    P3 -->|"ข้อมูลพร้อมใช้"|D2
+    D2 -->|"ข้อมูลพร้อมใช้"|P4
+    P4 -->|"Fact และ Dimension"|D3
+    D3 -->|"Fact และ Dimension"|P5
+    P5 -->|"รายงานสรุปผู้บริหาร"|A
+    P5 -->|"รายงานสรุปการตลาด"|MKT
+    D3 -->|"Fact และ Dimension"|P6
+    B -->|"เงื่อนไขการกรอง"|P6
+    MKT -->|"เงื่อนไขการกรอง"|P6
+    P6 -->|"การเติบโตรายตลาด"|MKT
+    AU -->|"เงื่อนไขการกรอง"|P6
+    P6 -->|"ตัวชี้วัดตามกลุ่มผู้ชม"|AU
+    P6 -->|"ความนิยมและช่องว่างเนื้อหา"|C
+    P6 -->|"ผลการแนะนำคอนเทนต์"|P
+
+```
