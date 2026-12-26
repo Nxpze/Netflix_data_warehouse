@@ -18,7 +18,55 @@
 
 - [Dashboard](https://script.google.com/a/macros/kkumail.com/s/AKfycbwUj7DCWsIzvWb3PLCiYfB1noQwfsdbt7adzmKIppWmpy6GsLbdzN1a7HwIMRFA2mvd/exec)
 
+## Git workflow
+```
+
+┌──────────────┐    Pull Request Version สมบูรณ์         
+│              │  ◄─────────────────────────────────────────┐
+│     main     │        นพสร้าง PR เพิ่ม บีมเป็นคนรีวิว.           │
+│              │        ถ้าบีมอนุมัติ Code ผ่าน บีมก็จะ             │
+└──────────────┘        Merge เข้า Main                      │
+                                                    ┌──────────────┐
+                                                    │              │
+                                                    │   main-test  │
+                                                    │              │
+                                                    └──────────────┘
+                                                            ▲
+                                                            │
+                                                Pull Request│
+                                                สร้าง PR เพิ่มนพเป็นคน Review
+                                                เผื่อเจอ Conflict เดี่ยวนพจะแก้ให้เสร็จก่อน
+                                                Note : ตอนสร้าง PR เขียนรายละเอียดด้วยว่าทำอะไรมาบ้าง
+                                                            │
+                                                    ┌──────────────┐
+                                                    │              │
+                                                    │  Dev Branch  │
+                                                    │              │
+                                                    └──────────────┘
+```
+
+### รายละเอียดการทำงาน
+
+- <span style="color: #09ca23; font-weight: bold;">**Dev Branch → main-test**</span>
+  - สมาชิกสร้าง `Pull Request` เมื่อทำงานเสร็จ
+  - เพิ่มนพเป็น Reviewer
+  - หากพบ Conflict ให้แก้ไขก่อน Merge
+  - เมื่อผ่านการตรวจสอบจึง Merge เข้า `main-test`
+
+- <span style="color: #0b78d8; font-weight: bold;">**main-test → main**</span>
+  - เมื่องานใน `main-test` สมบูรณ์แล้ว นพจะสร้าง `Pull Request`
+  - เพิ่มบีมเป็น Reviewer
+  - เมื่อผ่านการตรวจสอบและอนุมัติแล้วจึง Merge เข้า `main`
+
+
+#### <span style="color: #d89a0b; font-weight: bold;">หมายเหตุ :</span>
+- ตอนสร้าง `Pull Request` ให้เขียนรายละเอียดด้วยว่าแก้ไขหรือเพิ่มอะไรไปบ้าง
+- `main-test` ใช้สำหรับรวมงานและตรวจสอบก่อนนำเข้า main
+- `main` เก็บโค้ดเวอร์ชันที่ผ่านการตรวจสอบแล้ว
+- `Dev branch` สร้างใหม่เริ่มจาก `main` ทุกครั้งที่เริ่มทำงาน โค้ดจะได้เป็นปัจจุบันที่สุด
+
 ## Context Diagram And Level 0
+
 context Diagram และ กราฟ Level 0
 แสดงการไหลของข้อมูลในระบบ
 - context Diagram
