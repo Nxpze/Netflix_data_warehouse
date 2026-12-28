@@ -26,14 +26,14 @@
 
 ## รายการที่เพื่อนต้องแก้ในชั้น `staging` (แยกตามทั้ง 6 ตาราง)
 
-### 1. `stg_movies` (จาก `raw.movie` — 18 คอลัมน์)
+### 1. `stg_movies` (จาก `raw.movie` — 18 คอลัมน์) ---เเก้เเค่ตรงเเดง---
 - `release_year` (`BIGINT`): ตรวจค่าว่างและช่วงปีที่ผิดปกติ
-- `duration_minutes`, `number_of_seasons`, `number_of_episodes` (`DOUBLE`): ตรวจว่ามีทศนิยมจริงไหม ถ้าไม่มีให้ cast เป็น `INTEGER` (ระวัง `NaN`/ค่าว่างจาก CSV)
+- <span style="color: red;"><code style="color: red;">duration_minutes</code>, <code style="color: red;">number_of_seasons</code>, <code style="color: red;">number_of_episodes</code> (<code style="color: red;">DOUBLE</code>): ตรวจว่ามีทศนิยมจริงไหม ถ้าไม่มีให้ cast เป็น <code style="color: red;">INTEGER</code> (ระวัง <code style="color: red;">NaN</code>/ค่าว่างจาก CSV)</span> ---เช็กเเล้วเเก้ตามตัวสีเเดง---
 - `production_budget`, `box_office_revenue` (`DOUBLE`): ตรวจหน่วย/สกุลเงิน และ cast เป็น `DECIMAL` หากใช้คำนวณการเงิน
 - `added_to_platform` (`DATE`), `is_netflix_original` / `content_warning` (`BOOLEAN`): ตรวจ `NULL` แฝงก่อนกรองหรือรวม
 - คีย์หลัก: `movie_id` (`unique`, `not_null`)
 
-### 2. `stg_recommendation_logs` (จาก `raw.recommendation_log` — 11 คอลัมน์)
+### 2. `stg_recommendation_logs` (จาก `raw.recommendation_log` — 11 คอลัมน์) ---เช็กเเล้วไม่ต้องเเก้---
 - `recommendation_score` (`DOUBLE`): คง `NULL` ไว้ตามจริง (ห้ามเติม `0` มั่วๆ) และตรวจช่วงคะแนน
 - `position_in_list` (`BIGINT`): ตรวจค่าติดลบ/ลำดับผิดปกติ และ `NULL`
 - `recommendation_date` (`DATE`), `was_clicked` (`BOOLEAN`): ตรวจ `NULL` แฝง
@@ -41,29 +41,29 @@
 
 ### 3. `stg_reviews` (จาก `raw.review` — 12 คอลัมน์)
 - `rating` (`BIGINT`): ตรวจช่วงคะแนนและ `NULL`
-- `helpful_votes`, `total_votes` (`DOUBLE`): ตรวจว่ามีทศนิยมไหม ถ้าเป็นจำนวนนับให้ cast เป็น `INTEGER` และตรวจว่า `helpful_votes <= total_votes`
+- <span style="color: red;"><code style="color: red;">helpful_votes</code>, <code style="color: red;">total_votes</code> (<code style="color: red;">DOUBLE</code>): ตรวจว่ามีทศนิยมไหม ถ้าเป็นจำนวนนับให้ cast เป็น <code style="color: red;">INTEGER</code> และตรวจว่า <code style="color: red;">helpful_votes &lt;= total_votes</code></span>
 - `sentiment_score` (`DOUBLE`), `review_text` (`VARCHAR`): คง `NULL` ของรีวิวที่ไม่มีข้อความและตรวจช่วงคะแนน
 - `review_date` (`DATE`), `is_verified_watch` (`BOOLEAN`): ตรวจ `NULL` แฝง
 - คีย์หลัก: `review_id` (`unique`, `not_null`)
 
 ### 4. `stg_watch_history` (จาก `raw.watch_history` — 12 คอลัมน์)
-- `watch_duration_minutes`, `progress_percentage` (`DOUBLE`): ตรวจค่าติดลบและขอบเขต `progress_percentage`
+- <span style="color: red;"><code style="color: red;">watch_duration_minutes</code>, <code style="color: red;">progress_percentage</code> (<code style="color: red;">DOUBLE</code>): ตรวจค่าติดลบและขอบเขต <code style="color: red;">progress_percentage</code></span> ---ชั่วโมงการดูสูงผิดปกติ---
 - `user_rating` (`BIGINT`): คง `NULL` หากยังไม่ให้คะแนน และตรวจช่วงคะแนน
 - `watch_date` (`DATE`), `is_download` (`BOOLEAN`): ตรวจความสอดคล้องกับ `action`
 - คีย์หลัก: `session_id` (`unique`, `not_null`)
 
-### 5. `stg_users` (จาก `raw.user` — 16 คอลัมน์)
-- `age`, `household_size` (`DOUBLE`): ตรวจค่าผิดปกติ/ติดลบ แล้ว cast เป็น `INTEGER` (คง `NULL` ถ้าว่าง)
-- `monthly_spend` (`DOUBLE`): พิจารณา cast เป็น `DECIMAL` และตรวจค่าติดลบ
+### 5. `stg_users` (จาก `raw.user` — 16 คอลัมน์) ---อายุติดลบ---
+- <span style="color: red;"><code style="color: red;">age</code>, <code style="color: red;">household_size</code> (<code style="color: red;">DOUBLE</code>): ตรวจค่าผิดปกติ/ติดลบ แล้ว cast เป็น <code style="color: red;">INTEGER</code> (คง <code style="color: red;">NULL</code> ถ้าว่าง)</span>
+- <span style="color: red;"><code style="color: red;">monthly_spend</code> (<code style="color: red;">DOUBLE</code>): พิจารณา cast เป็น <code style="color: red;">DECIMAL</code> และตรวจค่าติดลบ</span>
 - `subscription_start_date` (`DATE`), `created_at` (`TIMESTAMP`): ตรวจ timezone และค่าว่าง
 - `is_active` (`BOOLEAN`): ตรวจ `NULL` แฝง
 - คีย์หลัก: `user_id` (`unique`, `not_null`)
 
-### 6. `stg_search_logs` (จาก `raw.search_log` — 11 คอลัมน์)
-- `results_returned`, `clicked_result_position` (`BIGINT`): คง `NULL` กรณีไม่คลิกผลลัพธ์ และตรวจค่าติดลบ
-- `search_duration_seconds` (`DOUBLE`): ตรวจค่าติดลบ/outlier
-- `search_date` (`DATE`), `had_typo`, `used_filters` (`BOOLEAN`): ตรวจ `NULL` แฝง
-- คีย์หลัก: `search_id` (`unique`, `not_null`)
+### 6. `stg_search_logs` (จาก `raw.search_log` — 11 คอลัมน์) ---กระผมไม่เเน่ใจทั้้งหมดโปรดท่านพี่เช็กด้วยตนเอง---
+- <span style="color: red;"><code style="color: red;">results_returned</code>, <code style="color: red;">clicked_result_position</code> (<code style="color: red;">BIGINT</code>): คง <code style="color: red;">NULL</code> กรณีไม่คลิกผลลัพธ์ และตรวจค่าติดลบ</span>
+- <span style="color: red;"><code style="color: red;">search_duration_seconds</code> (<code style="color: red;">DOUBLE</code>): ตรวจค่าติดลบ/outlier</span>
+- <span style="color: red;"><code style="color: red;">search_date</code> (<code style="color: red;">DATE</code>), <code style="color: red;">had_typo</code>, <code style="color: red;">used_filters</code> (<code style="color: red;">BOOLEAN</code>): ตรวจ <code style="color: red;">NULL</code> แฝง</span>
+- <span style="color: red;">คีย์หลัก: <code style="color: red;">search_id</code> (<code style="color: red;">unique</code>, <code style="color: red;">not_null</code>)</span>
 
 ## คำสั่งเช็กต้นทางก่อนเริ่มเขียน SQL
 
